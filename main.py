@@ -178,12 +178,13 @@ async def handle_websocket(websocket):
 
 async def start_elevenlabs_conversation(audio_interface, stream_sid):
     """Start the ElevenLabs conversation with our custom audio interface"""
+    agent_prompt = os.getenv("AGENT_PROMPT")
     conversation_override = {
         "agent": {
             "prompt": {
-                "prompt": "You are a helpful ai assistant."
+                "prompt": agent_prompt
             },
-            "first_message": "Hello? This is your AI assistant calling. How can I help you today?",
+            "first_message": "Hello?",
         },
         "asr":{ # This may not be needed- changed agent input settings in UI console
             "user_input_audio_format": "ulaw_8000",
@@ -223,9 +224,6 @@ def voice():
 
     # Create TwiML response
     resp = VoiceResponse()
-    #TODO: remove
-    resp.say("Hello, this is a test message before connecting to the AI assistant.")
-
     connect = Connect()
     #TODO: does this need /stream at end
     connect.stream(name="stream", url=f"wss://{WEBSOCKETS_HOST}/stream", track="inbound_track")
