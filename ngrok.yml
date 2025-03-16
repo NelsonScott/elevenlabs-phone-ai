@@ -1,0 +1,8 @@
+version: "2"
+tunnels:
+  flask:
+    addr: 5003 
+    proto: http
+  websocket:
+    addr: 8081
+    proto: http

@@ -4,10 +4,11 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-elevenlabs = "*"
-python-dotenv = "*"
+flask = "*"
 twilio = "*"
-pyaudio = "*"
+elevenlabs = "*"
+websockets = "*"
+python-dotenv = "*"
 
 [dev-packages]
 ipython = "*"
