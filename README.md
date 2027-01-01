@@ -1,4 +1,4 @@
-# AI Phone Agent: Let Claude Answer Your Calls
+# Phone agent
 
 Integrate Twilio's telephony platform with ElevenLabs' AI voice agents, enabling AI-powered phone calls. Use ElevenLabs (powered by Claude or other LLMs) to handle calls on your behalf!
 
